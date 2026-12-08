@@ -22,7 +22,7 @@ All runtime UI and API settings are configured through Vite environment files:
 | `VITE_GA4_MEASUREMENT_ID` | Google Analytics 4 ID (optional) | *(blank / disabled)* |
 | `VITE_CONTACT_EMAIL` | Corporate contact email | `admin@qubenexus.co.in` |
 | `VITE_CONTACT_PHONE` | Corporate phone number | `+91 81095 38213` |
-| `VITE_OFFICE_ADDRESS` | Corporate office address | `H.no. 31, Sage Suncity Phase 2, Near Sahara Bypass, Bhopal 462033, India` |
+| `VITE_OFFICE_ADDRESS` | Corporate office address | `Plot no 31, Sage Suncity Phase 2, Near Sahara Bypass, Bhopal 462033, India` |
 | `VITE_MAPS_URL` | Google Maps URL for office | Google Maps link |
 
 ## Running Locally
@@ -44,5 +44,8 @@ All runtime UI and API settings are configured through Vite environment files:
 
 ## Production Build & GitHub Pages Deployment
 - Run `npm run build` (`tsc -b && vite build`) to emit `dist/`.
-- Pushing to `main` triggers `.github/workflows/deploy.yml`, which installs dependencies, injects GitHub repository variable `VITE_API_BASE_URL` (falling back to `.env.production`), builds `dist/`, and deploys to GitHub Pages.
+- Pushing to `main` triggers `.github/workflows/deploy.yml`, which injects environment-scoped variables (`vars.VITE_*` from GitHub Environments `production`, `staging`, or `development`), builds `dist/`, and deploys `production` to GitHub Pages.
+- **Required GitHub Repository Settings (`Settings → Pages`)**:
+  1. Set **Build and deployment → Source** to **`GitHub Actions`** (not *Deploy from a branch*, which serves raw unbuilt files and clears custom domain when `CNAME` is inside `public/`).
+  2. Under **Custom domain**, enter **`qubenexus.co.in`**, save, and enable **Enforce HTTPS**. (If hosting without a custom domain at `https://<user>.github.io/qubenexus/`, set `VITE_BASE_PATH=/qubenexus/` in the `production` GitHub Environment.)
 - Client-side SPA routing on GitHub Pages uses `public/404.html` together with the redirect-restore script in `index.html`.
