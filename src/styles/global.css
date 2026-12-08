@@ -1,0 +1,513 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--qn-font-body);
+  background-color: var(--qn-bg);
+  color: var(--qn-text-primary);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: var(--qn-font-heading);
+  letter-spacing: -0.025em;
+}
+
+/* Header & Dark Obsidian Glass Navigation */
+.qn-header {
+  background: rgba(7, 14, 27, 0.84);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.qn-header.is-scrolled {
+  background: rgba(7, 14, 27, 0.96);
+  box-shadow: 0 14px 36px -10px rgba(3, 8, 18, 0.65);
+}
+
+/* Spatial Hero & Multi-Hue Ambient Depth */
+.qn-hero-bg {
+  position: relative;
+  background:
+    radial-gradient(ellipse 64% 55% at 84% 12%, rgba(57, 137, 218, 0.28), transparent 58%),
+    radial-gradient(ellipse 52% 50% at 14% 86%, rgba(25, 165, 138, 0.22), transparent 56%),
+    radial-gradient(ellipse 42% 40% at 48% 36%, rgba(139, 92, 246, 0.18), transparent 60%),
+    linear-gradient(155deg, #070E1B 0%, #0D1C35 55%, #122B50 100%);
+  color: #FFFFFF;
+}
+
+.qn-dark-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 58% 52% at 84% 16%, rgba(57, 137, 218, 0.36), transparent 58%),
+    radial-gradient(ellipse 52% 52% at 16% 84%, rgba(25, 165, 138, 0.30), transparent 56%),
+    radial-gradient(ellipse 46% 42% at 50% 34%, rgba(139, 92, 246, 0.24), transparent 60%),
+    radial-gradient(ellipse 35% 32% at 90% 82%, rgba(245, 158, 11, 0.14), transparent 62%),
+    linear-gradient(145deg, #070E1B 0%, #0E1D38 48%, #163059 100%);
+  color: #FFFFFF;
+}
+
+.qn-spatial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.qn-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animated 3D Perspective Grid Floor */
+@keyframes qnGridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 48px;
+  }
+}
+
+.qn-3d-floor {
+  position: absolute;
+  inset: auto -22% -38% -22%;
+  height: 74%;
+  background-image:
+    linear-gradient(to right, rgba(57, 137, 218, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 165, 138, 0.20) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(600px) rotateX(69deg);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 78% 78% at 50% 30%, black 18%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 30%, black 18%, transparent 80%);
+  animation: qnGridDrift 4s linear infinite;
+  pointer-events: none;
+}
+
+/* True CSS 3D Scene & Isometric Geometry */
+.qn-perspective {
+  perspective: 1300px;
+}
+
+.qn-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes qnCubeSpin {
+  0% {
+    transform: rotateX(22deg) rotateY(0deg) rotateZ(8deg);
+  }
+  50% {
+    transform: rotateX(34deg) rotateY(180deg) rotateZ(-6deg);
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(360deg) rotateZ(8deg);
+  }
+}
+
+.qn-cube-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: qnCubeSpin 18s linear infinite;
+}
+
+.qn-cube-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, rgba(57, 137, 218, 0.22), rgba(25, 165, 138, 0.14));
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 18px rgba(96, 165, 250, 0.18);
+}
+
+/* Continuous 3D Idle Spatial Levitation */
+@keyframes qnHeroIdle3D {
+  0%, 100% {
+    transform: rotateY(-4deg) rotateX(3deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(3deg) rotateX(-2deg) translateY(-7px);
+  }
+}
+
+.qn-hero-3d-idle {
+  transform-style: preserve-3d;
+  animation: qnHeroIdle3D 9s ease-in-out infinite;
+}
+
+.qn-hero-3d-idle:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Orbiting Ring */
+@keyframes qnRingSpin {
+  0% {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.qn-orbital-ring {
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(96, 165, 250, 0.34);
+  transform-style: preserve-3d;
+  animation: qnRingSpin 22s linear infinite;
+}
+
+/* Specular Light Sweep (Subtle & High-Contrast Safe) */
+@keyframes qnSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%, 100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.qn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.qn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  animation: qnSheenSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Unified Dark Obsidian 3D Cards */
+.qn-card,
+.qn-dark-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 37, 67, 0.80) 0%, rgba(10, 20, 39, 0.94) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--qn-radius-lg);
+  color: #F1F5F9;
+  box-shadow:
+    0 24px 48px -14px rgba(2, 6, 14, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+
+.qn-card-interactive:hover,
+.qn-dark-card:hover {
+  transform: translateY(-6px) scale(1.008);
+  border-color: rgba(96, 165, 250, 0.42);
+  box-shadow:
+    0 32px 60px -14px rgba(2, 6, 14, 0.78),
+    0 12px 28px -8px rgba(57, 137, 218, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.qn-glass-dark {
+  background: linear-gradient(150deg, rgba(18, 35, 61, 0.84) 0%, rgba(9, 18, 34, 0.94) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 32px 64px -14px rgba(2, 6, 14, 0.68),
+    0 10px 26px -6px rgba(57, 137, 218, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.qn-icon-3d {
+  box-shadow:
+    0 12px 24px -6px rgba(2, 6, 14, 0.42),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -3px 6px rgba(2, 6, 14, 0.25);
+}
+
+/* Tactile 3D Buttons (layered so Tailwind display utilities like `hidden sm:inline-flex` win) */
+@layer components {
+  .qn-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(180deg, #4BA0F2 0%, #2C78C9 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--qn-radius-sm);
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.2s ease;
+    box-shadow:
+      0 12px 26px -6px rgba(57, 137, 218, 0.55),
+      0 2px 4px rgba(2, 6, 14, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+  }
+
+  .qn-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateY(-2.5px);
+    box-shadow:
+      0 16px 32px -6px rgba(57, 137, 218, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .qn-btn-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(180deg, #22C2A4 0%, #149178 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--qn-radius-sm);
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.2s ease;
+    box-shadow:
+      0 12px 26px -6px rgba(25, 165, 138, 0.52),
+      0 2px 4px rgba(2, 6, 14, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+  }
+
+  .qn-btn-teal:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateY(-2.5px);
+    box-shadow:
+      0 16px 32px -6px rgba(25, 165, 138, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .qn-btn-primary:disabled,
+  .qn-btn-teal:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .qn-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+    border-radius: var(--qn-radius-sm);
+    padding: 0.8rem 1.5rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px rgba(2, 6, 14, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+  }
+
+  .qn-btn-secondary:hover {
+    border-color: rgba(96, 165, 250, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .qn-btn-navy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(180deg, #1E3A66 0%, #10203B 100%);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: var(--qn-radius-sm);
+    padding: 0.8rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 26px -8px rgba(2, 6, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s ease, filter 0.2s ease;
+    cursor: pointer;
+  }
+
+  .qn-btn-navy:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+  }
+}
+
+/* Dark Glass Form Inputs */
+.qn-input {
+  width: 100%;
+  background-color: rgba(7, 15, 29, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--qn-radius-sm);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.95rem;
+  color: #F8FAFC;
+  box-shadow: inset 0 1px 2px rgba(2, 6, 14, 0.35);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.qn-input option {
+  background-color: #0B172C;
+  color: #F8FAFC;
+}
+
+.qn-input::placeholder {
+  color: #94A3B8;
+}
+
+.qn-input:focus {
+  outline: none;
+  border-color: #60A5FA;
+  box-shadow: 0 0 0 3px rgba(57, 137, 218, 0.28);
+}
+
+.qn-input.is-invalid {
+  border-color: #F87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.22);
+}
+
+/* Dark 3D Hardware Browser & Device Frames */
+.qn-device-browser {
+  background: #081223;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  color: #F8FAFC;
+  box-shadow:
+    0 34px 64px -16px rgba(2, 6, 14, 0.65),
+    0 12px 24px -6px rgba(4, 10, 20, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.qn-device-topbar {
+  background: linear-gradient(180deg, #11213D 0%, #0B1629 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.qn-device-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+}
+
+.qn-sticky-mobile-bar {
+  box-shadow: 0 -8px 28px rgba(2, 6, 14, 0.55);
+}
+
+/* Ambient Float & Pulse Animations */
+@keyframes qnFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 44px);
+  }
+  50% {
+    transform: translate3d(0, -10px, 44px);
+  }
+}
+
+@keyframes qnFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 56px);
+  }
+  50% {
+    transform: translate3d(0, 9px, 56px);
+  }
+}
+
+@keyframes qnOrbitPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.1) rotate(6deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes qnScrollProgress {
+  0% {
+    transform: scaleX(0.28);
+  }
+  50% {
+    transform: scaleX(0.95);
+  }
+  100% {
+    transform: scaleX(0.28);
+  }
+}
+
+.qn-float-slow {
+  animation: qnFloatSlow 5.5s ease-in-out infinite;
+}
+
+.qn-float-reverse {
+  animation: qnFloatReverse 6.8s ease-in-out infinite;
+}
+
+.qn-orbit-pulse {
+  animation: qnOrbitPulse 9s ease-in-out infinite;
+}
+
+.qn-pulse-bar {
+  transform-origin: left center;
+  animation: qnScrollProgress 4.5s ease-in-out infinite;
+}
+
+/* Always-Readable Subtle 3D Scroll Entrance (never stuck invisible) */
+.qn-reveal-hidden {
+  opacity: 0.92;
+  transform: perspective(1000px) rotateX(4deg) translateY(14px) scale(0.985);
+}
+
+.qn-reveal-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .qn-3d-floor,
+  .qn-cube-3d,
+  .qn-hero-3d-idle,
+  .qn-orbital-ring,
+  .qn-sheen::after,
+  .qn-float-slow,
+  .qn-float-reverse,
+  .qn-orbit-pulse,
+  .qn-pulse-bar {
+    animation: none !important;
+  }
+  .qn-reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}

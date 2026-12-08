@@ -1,0 +1,32 @@
+:root {
+  --qn-navy: #070E1B;
+  --qn-navy-deep: #040914;
+  --qn-navy-secondary: #12284A;
+  --qn-blue: #3989DA;
+  --qn-blue-hover: #4BA0F2;
+  --qn-blue-glow: rgba(57, 137, 218, 0.38);
+  --qn-teal: #19A58A;
+  --qn-teal-dark: #13856F;
+  --qn-teal-glow: rgba(25, 165, 138, 0.35);
+
+  --qn-bg: #070E1B;
+  --qn-white: #0D1A30;
+  --qn-surface-subtle: #112240;
+  --qn-text-primary: #F1F5F9;
+  --qn-text-secondary: #CBD5E1;
+  --qn-border: rgba(255, 255, 255, 0.12);
+
+  --qn-font-heading: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+  --qn-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --qn-radius-sm: 10px;
+  --qn-radius-md: 14px;
+  --qn-radius-lg: 20px;
+  --qn-shadow-sm: 0 4px 12px rgba(2, 6, 14, 0.35);
+  --qn-shadow-md: 0 16px 36px -10px rgba(2, 6, 14, 0.55);
+  --qn-shadow-lg: 0 28px 64px -16px rgba(2, 6, 14, 0.72);
+  --qn-shadow-3d:
+    0 25px 50px -12px rgba(2, 6, 14, 0.65),
+    0 8px 20px -6px rgba(10, 20, 38, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}

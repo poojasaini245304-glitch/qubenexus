@@ -1,0 +1,131 @@
+name: Deploy QubeNexus Web
+
+on:
+  push:
+    branches: [main, staging, develop]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        default: production
+        type: choice
+        options:
+          - production
+          - staging
+          - development
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  resolve-env:
+    runs-on: ubuntu-latest
+    outputs:
+      env_name: ${{ steps.resolve.outputs.env_name }}
+      default_api_base_url: ${{ steps.resolve.outputs.default_api_base_url }}
+      default_api_timeout_ms: ${{ steps.resolve.outputs.default_api_timeout_ms }}
+      default_site_url: ${{ steps.resolve.outputs.default_site_url }}
+      default_menza_app_url: ${{ steps.resolve.outputs.default_menza_app_url }}
+      default_menza_instagram_url: ${{ steps.resolve.outputs.default_menza_instagram_url }}
+      default_contact_email: ${{ steps.resolve.outputs.default_contact_email }}
+      default_contact_phone: ${{ steps.resolve.outputs.default_contact_phone }}
+      default_office_address: ${{ steps.resolve.outputs.default_office_address }}
+      default_maps_url: ${{ steps.resolve.outputs.default_maps_url }}
+    steps:
+      - name: Resolve target environment and defaults
+        id: resolve
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.environment }}" ]; then
+            TARGET_ENV="${{ inputs.environment }}"
+          elif [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            TARGET_ENV="production"
+          elif [ "${{ github.ref }}" = "refs/heads/staging" ]; then
+            TARGET_ENV="staging"
+          else
+            TARGET_ENV="development"
+          fi
+
+          case "$TARGET_ENV" in
+            production)
+              API_BASE_URL="https://menzaapiprod.azurewebsites.net"
+              SITE_URL="https://qubenexus.co.in"
+              ;;
+            staging)
+              API_BASE_URL="https://menzaposapi20260927220419-efbdafa3buaccge8.centralindia-01.azurewebsites.net"
+              SITE_URL="https://qubenexus.co.in"
+              ;;
+            development)
+              API_BASE_URL="https://menzaposapi20260927220419-efbdafa3buaccge8.centralindia-01.azurewebsites.net"
+              SITE_URL="http://localhost:5173"
+              ;;
+          esac
+
+          {
+            echo "env_name=$TARGET_ENV"
+            echo "default_api_base_url=$API_BASE_URL"
+            echo "default_api_timeout_ms=15000"
+            echo "default_site_url=$SITE_URL"
+            echo "default_menza_app_url=https://www.menzaapp.co.in"
+            echo "default_menza_instagram_url=https://www.instagram.com/menza__restaurant_pos_software?fqnt=MTUybWZtcjNyZGtiNA=="
+            echo "default_contact_email=admin@qubenexus.co.in"
+            echo "default_contact_phone=+91 81095 38213"
+            echo "default_office_address=Plot no 31, Sage Suncity Phase 2, Near Sahara Bypass, Bhopal 462033, India"
+            echo "default_maps_url=https://maps.google.com/?q=Sage+Suncity+Phase+2+Sahara+Bypass+Bhopal+462033"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: resolve-env
+    runs-on: ubuntu-latest
+    # Reads GitHub Environment variables (`vars.VITE_*`) scoped to development / staging / production
+    environment: ${{ needs.resolve-env.outputs.env_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc -b
+      - name: Build for ${{ needs.resolve-env.outputs.env_name }}
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || needs.resolve-env.outputs.default_api_base_url }}
+          VITE_API_TIMEOUT_MS: ${{ vars.VITE_API_TIMEOUT_MS || needs.resolve-env.outputs.default_api_timeout_ms }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || needs.resolve-env.outputs.default_site_url }}
+          VITE_MENZA_APP_URL: ${{ vars.VITE_MENZA_APP_URL || needs.resolve-env.outputs.default_menza_app_url }}
+          VITE_MENZA_INSTAGRAM_URL: ${{ vars.VITE_MENZA_INSTAGRAM_URL || needs.resolve-env.outputs.default_menza_instagram_url }}
+          VITE_GA4_MEASUREMENT_ID: ${{ vars.VITE_GA4_MEASUREMENT_ID || '' }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL || needs.resolve-env.outputs.default_contact_email }}
+          VITE_CONTACT_PHONE: ${{ vars.VITE_CONTACT_PHONE || needs.resolve-env.outputs.default_contact_phone }}
+          VITE_OFFICE_ADDRESS: ${{ vars.VITE_OFFICE_ADDRESS || needs.resolve-env.outputs.default_office_address }}
+          VITE_MAPS_URL: ${{ vars.VITE_MAPS_URL || needs.resolve-env.outputs.default_maps_url }}
+        run: npx vite build --mode "${{ needs.resolve-env.outputs.env_name }}"
+      - name: Upload Pages artifact (production)
+        if: needs.resolve-env.outputs.env_name == 'production'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Upload environment build artifact (non-production)
+        if: needs.resolve-env.outputs.env_name != 'production'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qubenexus-${{ needs.resolve-env.outputs.env_name }}-dist
+          path: dist
+
+  deploy:
+    needs: [resolve-env, build]
+    if: needs.resolve-env.outputs.env_name == 'production'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
